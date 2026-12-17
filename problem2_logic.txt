@@ -1,0 +1,31 @@
+Module 16 - Problem 2: Savings Growth Calculator (GUI + save to file)
+Logic / Pseudocode
+
+Same as Problem 1, with these additions:
+
+SETUP
+    Results file = "savings_results.txt" in the same folder as the program
+    Add a status line under the results area
+
+WHEN "Calculate" is pressed
+    (Read input, check it, calculate, show and print results - same as Problem 1)
+
+    Check whether the results file already exists
+    Open the results file in append mode ("a")
+        - If the file does not exist, append mode creates it
+        - If the file exists, append mode adds to the end (old results are kept)
+    Write a line with the date and time
+    Write the results table
+    Close the file
+
+    IF the file already existed
+        Show "Results appended to existing file savings_results.txt"
+    ELSE
+        Show "New file savings_results.txt created and results saved"
+
+    IF saving fails (for example, no permission to write)
+        Show an error message and "Results were NOT saved."
+
+WHEN "Clear" is pressed
+    Empty all entry boxes, the results area and the status line
+END

@@ -1,0 +1,40 @@
+Module 16 - Problem 1: Savings Growth Calculator (GUI)
+Logic / Pseudocode
+
+START
+    Create a window titled "Savings Growth Calculator"
+    Add labels and entry boxes for:
+        - Initial deposit ($)
+        - Yearly interest rate (%)
+        - Number of years
+    Add a "Calculate" button and a "Clear" button
+    Add a text area for the results (fixed-width font so columns line up)
+    Wait for the user to press a button
+
+WHEN "Calculate" is pressed
+    Read the three entry boxes
+    IF any value is not a number (or years is not a whole number)
+        Show an error message and stop
+    IF deposit <= 0, or rate < 0, or years is not between 1 and 100
+        Show an error message and stop
+
+    balance = initial deposit
+    rate = interest rate / 100
+    FOR year = 1 TO number of years
+        start balance = balance
+        interest = start balance * rate
+        balance = start balance + interest
+        Save (year, start balance, interest, end balance) as a row
+    END FOR
+
+    Build the results text:
+        - Summary of the inputs
+        - Table header: Year | Start Balance | Interest | End Balance
+        - One line per year, numbers right-aligned with 2 decimal places
+        - Total interest earned and final balance
+    Show the results text in the window
+    Print the same results to the console
+
+WHEN "Clear" is pressed
+    Empty all entry boxes and the results area
+END
